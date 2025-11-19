@@ -1,8 +1,6 @@
 package OOP.Collections.Hash.Example;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -19,6 +17,7 @@ public class Main {
         costPerAddress.put(address3, 20);
         costPerAddress.put(address4, 40);
         int totalPrice = 0;
+        Set<String> uniqueAdresses = new HashSet<>();
         while (true) {
             System.out.println("Заполнение нового заказа." + "\nВведите страну:");
             String country = sc.nextLine();
@@ -33,8 +32,10 @@ public class Main {
             } else {
                 int totalCost = costForDelivery * weight;
                 totalPrice += totalCost;
+                uniqueAdresses.add(country);
                 System.out.println("Стоимость доставки составит: " + totalCost
                         + "\nОбщая стоимость всех доставок:" + totalPrice + " руб.");
+                System.out.println("Общее количество уникальных стран: " + uniqueCountries.size());
 
             }
             System.out.println("Для заполнения нового заказ нажмите ENTER" + "\nЕсли хотите выйти нажмите END");
